@@ -10,12 +10,18 @@ GitHub Actions checks official source page text weekly and records changes or fe
 
 ## Golf handicap
 
-The initial value is self-reported. To enable the weekly RFEG lookup, add your exact federation licence number as a GitHub Actions repository secret named `RFEG_LICENCE` in Settings → Secrets and variables → Actions. Run **Refresh Application Atlas** with the refresh option to verify the setup. Only the index and check date are saved. Lookup failures preserve the last value and its original check date.
+The initial value is self-reported. To enable the weekly RFEG lookup, add your exact federation licence number as a GitHub Actions repository secret named `RFEG_LICENCE` in Settings → Secrets and variables → Actions. Run **Deploy Application Atlas** with the refresh option to verify the setup. Only the index and check date are saved. Lookup failures preserve the last value and its original check date.
 
 To run locally with Node 22+, set `RFEG_LICENCE` in an ignored `.env` file and run `node --env-file=.env scripts/update-handicap.cjs`. The script sends the licence only to RFEG.
 
 ## Cloudflare deployment
 
-Cloudflare Pages is connected to this GitHub repository and rebuilds on each push to `main` with build command `npm run build` and output directory `dist`. Only the generated `dist` directory is published.
+GitHub Actions publishes the site to [application-atlas-2030.pages.dev](https://application-atlas-2030.pages.dev/) on each push to `main`. The workflow also refreshes and deploys data every Tuesday or on demand. It commits refreshed snapshots so a later code deployment keeps the latest data. Only the generated `dist` directory is published.
 
-The GitHub Actions workflow only refreshes data. Every Tuesday, or on demand, it updates the source fingerprints and golf handicap and commits them, which triggers a Cloudflare rebuild. Add `RFEG_LICENCE` under **Secrets and variables → Actions** to enable the optional handicap lookup.
+In GitHub repository settings under **Secrets and variables → Actions**, add:
+
+- `CLOUDFLARE_ACCOUNT_ID` for the account that owns the Pages project.
+- `CLOUDFLARE_API_TOKEN` scoped to that account with **Cloudflare Pages → Edit**.
+- `RFEG_LICENCE` to enable the optional handicap lookup.
+
+Run **Deploy Application Atlas** from the Actions tab to verify the first deployment.
