@@ -210,7 +210,9 @@ async function refreshSources() {
       : status?.changed ? 'Page changed ' + displayDate.format(new Date(status.changed))
       : status?.hash ? 'Source reachable' : 'Open for latest policy';
     const row = node('div', '', 'source');
-    row.append(link(name, url), node('small', message));
+    const note = node('small', message);
+    note.dataset.state = status?.error ? 'error' : status?.changed ? 'changed' : status?.hash ? 'ok' : 'idle';
+    row.append(link(name, url), note);
     return row;
   }));
 }
@@ -349,6 +351,7 @@ function setupPolish() {
     progressFrame = 0;
     const range = document.documentElement.scrollHeight - innerHeight;
     bar.style.setProperty('--scroll', range > 0 ? Math.min(1, scrollY / range).toFixed(4) : 0);
+    if (scrollY < 240) for (const a of document.querySelectorAll('nav a.is-active')) a.classList.remove('is-active');
   };
   const queue = () => { if (!progressFrame) progressFrame = requestAnimationFrame(measure); };
   addEventListener('scroll', queue, { passive: true });
