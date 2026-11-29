@@ -27,7 +27,7 @@ Application Atlas is a no-framework static site: a Fall 2030 university applicat
 
 ## Deployment
 
-`.github/workflows/pages.yml` ("Deploy Application Atlas") builds and publishes `dist/` to the Cloudflare Pages project at application-atlas-2030.pages.dev. It runs on every push to `main`, every Tuesday, and on manual dispatch. Scheduled and manual runs first refresh the source hashes and golf handicap and commit them as "Refresh application data", so pull before pushing. Needs the repository secrets `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` and optionally `RFEG_LICENCE`. Do not push or trigger a deploy unless asked.
+Cloudflare Pages is connected directly to the GitHub repo `chuancen/application-atlas` (build command `npm run build`, output directory `dist`) and rebuilds on every push to `main`. `.github/workflows/pages.yml` ("Refresh Application Atlas") no longer deploys. It runs on push, every Tuesday and on manual dispatch. Scheduled and manual runs refresh the source hashes and golf handicap (optional `RFEG_LICENCE` secret) and commit them as "Refresh application data", which triggers a Cloudflare rebuild, so pull before pushing. Do not push unless asked.
 
 ## Change boundaries (from AGENTS.md)
 

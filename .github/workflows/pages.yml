@@ -1,4 +1,4 @@
-name: Deploy Application Atlas
+name: Refresh Application Atlas
 on:
   push:
     branches: [main]
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       refresh:
-        description: Refresh admissions and golf data before publishing
+        description: Refresh admissions and golf data (Cloudflare rebuilds on the resulting push)
         type: boolean
         default: true
 
@@ -57,18 +57,3 @@ jobs:
           node --check app.js
           node --check data.js
           npm run build
-      - name: Check Cloudflare configuration
-        env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: |
-          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$CLOUDFLARE_API_TOKEN" ]; then
-            echo "::error::Add CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN to the repository's Actions secrets."
-            exit 1
-          fi
-      - name: Deploy to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=application-atlas-2030 --branch=main
