@@ -29,6 +29,10 @@ Application Atlas is a no-framework static site: a Fall 2030 university applicat
 
 Cloudflare (Workers Builds, Worker name `portfolio`, live at portfolio.zacharycenlol.workers.dev) is connected directly to the GitHub repo `ZacharyCen/Portfolio` (build command `npm run build`). `wrangler.jsonc` makes the deploy publish only `dist/`; without it Cloudflare uploads the whole repo root, which leaves out the bundled `scene.bundle.js` and exposes source files and rebuilds on every push to `main`. `.github/workflows/pages.yml` ("Refresh Application Atlas") no longer deploys. It runs on push, every Tuesday and on manual dispatch. Scheduled and manual runs refresh the source hashes and golf handicap (optional `RFEG_LICENCE` secret) and commit them as "Refresh application data", which triggers a Cloudflare rebuild, so pull before pushing. Do not push unless asked.
 
+## Locked features
+
+Approved features are locked. `governance/locks.json` holds a SHA-256 per lock; `npm run locks` (also run by `npm run build` and the `.githooks/pre-commit` hook) fails if any locked file or `@lock:`/`@endlock:` region changed, so a changed lock never builds or deploys. Never edit inside a lock, and never run `--update`/`--add`, edit `governance/`, or bypass the hook. Add new features after the locked regions (end of `app.js`, below the `design-system` end marker in `style.css`) or in new files. If a request needs a locked change, stop and ask the owner. Full rules and the lock list are in AGENTS.md. `npm run build` now fails before bundling when a lock is broken.
+
 ## Change boundaries (from AGENTS.md)
 
 - Keep a change inside the area requested. For style or motion work, edit presentation, decorative markup and animation code only. Leave planner logic, source data, privacy and deployment configuration alone unless asked.

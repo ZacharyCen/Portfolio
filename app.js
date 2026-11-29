@@ -1,3 +1,4 @@
+// @lock:planner-core
 const $ = id => document.getElementById(id);
 const key = 'application-atlas-v1';
 const day = 86_400_000;
@@ -254,6 +255,9 @@ refreshHandicap();
 setInterval(refreshHandicap, 900_000);
 window.addEventListener('focus', refreshHandicap);
 
+// @endlock:planner-core
+
+// @lock:parallax-motion
 function setupMotion() {
   const hero = document.querySelector('.hero');
   const backdrop = document.querySelector('.space-backdrop');
@@ -337,7 +341,9 @@ function setupMotion() {
 }
 
 setupMotion();
+// @endlock:parallax-motion
 
+// @lock:polish-effects
 function setupPolish() {
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
@@ -401,3 +407,6 @@ function setupPolish() {
 }
 
 setupPolish();
+// @endlock:polish-effects
+
+// New features go below this line, in their own functions. Do not edit the locked regions above.

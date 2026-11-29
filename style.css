@@ -1,3 +1,4 @@
+/* @lock:design-system */
 :root{color-scheme:dark;--bg:#080d1d;--panel:#0e1628;--mint:#87fac0;--ink:#f8f9ff;--muted:#b7c0d5;--line:#39435a;--violet:#d5b6ff;font:16px/1.47 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}.shell{width:min(100% - 40px,1340px);margin-inline:auto}a{color:var(--mint);text-underline-offset:.2em}a:hover{color:#fff}header{background:#0b1323;border-bottom:1px solid var(--line)}.mast{display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:57px}.brand{font-weight:760;font-size:1.19rem;text-decoration:none;color:var(--ink);white-space:nowrap}.brand span{color:var(--mint);font-size:1.5em;margin-right:.3em;vertical-align:middle}nav{display:flex;gap:clamp(12px,3vw,44px);flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;font-size:.91rem}nav a:hover{color:var(--mint)}.cycle{color:var(--mint);font-size:.84rem;letter-spacing:.08em;font-weight:750;white-space:nowrap}
 .hero{position:relative;isolation:isolate;overflow:hidden;min-height:258px;display:flex;flex-direction:column;justify-content:center;padding:30px clamp(8px,3vw,38px);background:linear-gradient(115deg,#090e20,#10142d)}.orbits{position:absolute;z-index:-1;width:min(60%,760px);height:100%;right:0;top:0;object-fit:cover;overflow:visible;mask-image:linear-gradient(90deg,transparent,#000 23%)}.star{fill:#b8ffdf;filter:drop-shadow(0 0 6px #66ffc3);animation:pulse 4s ease-in-out infinite alternate}@keyframes pulse{from{opacity:.44}to{opacity:1}}h1{font-size:clamp(2.5rem,6vw,5.3rem);line-height:1.04;margin:0 0 8px;letter-spacing:-.057em}.hero p{margin:.15em 0;color:var(--muted);font-size:clamp(.97rem,1.8vw,1.35rem)}.hero .subtitle{color:var(--ink);font-size:clamp(1.14rem,2.3vw,1.75rem)}
@@ -504,3 +505,6 @@ footer{
 @media (prefers-reduced-motion:reduce){
   .achievement,.panel::after,.task-label input[type="checkbox"],.task-label input[type="checkbox"]::after{transition:none}
 }
+/* @endlock:design-system */
+
+/* New feature styles go below this line. Do not restyle selectors inside the locked region. */

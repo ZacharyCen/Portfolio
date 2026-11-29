@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/scene.js)",
+      "Edit(/data.js)",
+      "Edit(/wrangler.jsonc)",
+      "Edit(/scripts/**)",
+      "Edit(/.github/workflows/**)",
+      "Edit(/governance/**)",
+      "Edit(/.githooks/**)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/AGENTS.md)",
+      "Bash(node scripts/check-locks.mjs --update*)",
+      "Bash(node scripts/check-locks.mjs --add*)",
+      "Bash(*--no-verify*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git config core.hooksPath*)"
+    ]
+  }
+}

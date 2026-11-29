@@ -1,0 +1,6 @@
+#!/bin/sh
+# Blocks commits that modify locked features. See AGENTS.md "Locked features".
+node scripts/check-locks.mjs >/dev/null 2>&1 && exit 0
+node scripts/check-locks.mjs >&2
+echo >&2 "Commit blocked: a locked feature was modified."
+exit 1

@@ -1,0 +1,83 @@
+{
+  "locks": [
+    {
+      "name": "planner-core",
+      "type": "block",
+      "file": "app.js",
+      "description": "Roadmap, filters, schools editor, storage, source and handicap refresh",
+      "sha256": "bde2da1581e5e3831d5d92cfc5ef4a0e98e8f06aa422cc28ccf85783172c33e4"
+    },
+    {
+      "name": "parallax-motion",
+      "type": "block",
+      "file": "app.js",
+      "description": "Pointer and scroll parallax driver for the hero and backdrop",
+      "sha256": "9a260ed1df18de9532f54d0493e84cba08644d5163aa808573a3ad4e7dba3cdc"
+    },
+    {
+      "name": "polish-effects",
+      "type": "block",
+      "file": "app.js",
+      "description": "Scroll progress bar, nav highlight, panel spotlight, scroll reveals",
+      "sha256": "f251f4059fda99e43001a6c16119fd18c7480cf46299e3bdea5a33e58c790278"
+    },
+    {
+      "name": "design-system",
+      "type": "block",
+      "file": "style.css",
+      "description": "All visual design and animation shipped so far",
+      "sha256": "f359270b4a34c2e1b22d696c3b8a41e24a3a1738a31e01472374ef226df12bfb"
+    },
+    {
+      "name": "data",
+      "type": "file",
+      "files": [
+        "data.js"
+      ],
+      "description": "Milestones, official sources and seed schools",
+      "sha256": "3a7ccb6ba7724be736337827c1b37f5feedff34e51452d148dad1c9e48295377"
+    },
+    {
+      "name": "orbital-scene",
+      "type": "file",
+      "files": [
+        "scene.js"
+      ],
+      "description": "Three.js orbital planet scene and its fallbacks",
+      "sha256": "dc7a866b5f84d07ec7c2a470a78d74daf4d8ce8ff14c6c07a38b0fb0df1e1c5e"
+    },
+    {
+      "name": "deployment",
+      "type": "file",
+      "files": [
+        "wrangler.jsonc",
+        ".github/workflows/pages.yml",
+        "scripts/build.mjs"
+      ],
+      "description": "Cloudflare publish config, refresh workflow and build bundler",
+      "sha256": "f1e04c5ad5076b872fc44b376ba2ea97007dbc25746d1c7c026b641b6791b144"
+    },
+    {
+      "name": "data-refresh",
+      "type": "file",
+      "files": [
+        "scripts/check-sources.cjs",
+        "scripts/update-handicap.cjs"
+      ],
+      "description": "Source fingerprint and RFEG handicap refresh scripts",
+      "sha256": "7c3f60f4fdd16ffc5cb83f5065a90f136b0f7a124ef47057a1d74bf7bed7985d"
+    },
+    {
+      "name": "governance-tooling",
+      "type": "file",
+      "files": [
+        "AGENTS.md",
+        "scripts/check-locks.mjs",
+        ".githooks/pre-commit",
+        ".claude/settings.json"
+      ],
+      "description": "Lock rules, checker, commit hook and agent permission rules",
+      "sha256": "c80ae646a098f1272913a0bcdb0109dc830f7974bee5adc608c0036be8494db3"
+    }
+  ]
+}
