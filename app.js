@@ -335,3 +335,66 @@ function setupMotion() {
 }
 
 setupMotion();
+
+function setupPolish() {
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+
+  // Page scroll progress bar (decorative).
+  const bar = node('div', '', 'scroll-progress');
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.prepend(bar);
+  let progressFrame = 0;
+  const measure = () => {
+    progressFrame = 0;
+    const range = document.documentElement.scrollHeight - innerHeight;
+    bar.style.setProperty('--scroll', range > 0 ? Math.min(1, scrollY / range).toFixed(4) : 0);
+  };
+  const queue = () => { if (!progressFrame) progressFrame = requestAnimationFrame(measure); };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue, { passive: true });
+  measure();
+
+  // Highlight the nav link for the section in view.
+  if ('IntersectionObserver' in window) {
+    const links = new Map([...document.querySelectorAll('nav a[href^="#"]')].map(a => [a.hash.slice(1), a]));
+    const spy = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const [id, a] of links) a.classList.toggle('is-active', id === entry.target.id);
+      }
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    for (const id of links.keys()) { const target = document.getElementById(id); if (target) spy.observe(target); }
+  }
+
+  // Cursor spotlight on panels.
+  document.addEventListener('pointermove', event => {
+    if (reduceMotion.matches || !finePointer.matches || event.pointerType === 'touch') return;
+    const panel = event.target instanceof Element ? event.target.closest('.panel') : null;
+    if (!panel) return;
+    const rect = panel.getBoundingClientRect();
+    panel.style.setProperty('--mx', (event.clientX - rect.left).toFixed(0) + 'px');
+    panel.style.setProperty('--my', (event.clientY - rect.top).toFixed(0) + 'px');
+  }, { passive: true });
+
+  // Staggered reveal as sections scroll into view.
+  if (reduceMotion.matches || !('IntersectionObserver' in window)) return;
+  const targets = document.querySelectorAll(
+    '.stats > *, .parallax-window, main > .panel, .columns > .section, .achievement, .review article');
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('in');
+      reveal.unobserve(entry.target);
+    }
+  }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+  for (const element of targets) {
+    const group = [...element.parentElement.children].filter(child => child.matches('.stats > *, .achievement, .review article'));
+    const index = group.indexOf(element);
+    element.style.setProperty('--reveal-delay', (Math.max(index, 0) * .11).toFixed(2) + 's');
+    element.classList.add('reveal');
+    reveal.observe(element);
+  }
+}
+
+setupPolish();
