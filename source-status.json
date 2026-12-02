@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-24",
+  "checked": "2026-12-02",
   "sources": {
     "uc": {
       "hash": "3283196e16559df2b27e1c6620d06e8d11469e82163ecf651dbe2dff837b8437",
@@ -17,12 +17,12 @@
       "error": true
     },
     "css": {
-      "hash": "854258457691dc99f7b9fcf48cd230d7ba1a90b5527547798a8fbf2890848dde",
-      "changed": null
+      "hash": "7fef972a86668617c76e5d4296c734503be1700027db1e4f97d017053980cb4a",
+      "changed": "2026-12-02"
     },
     "sat": {
-      "hash": "d0acf960dcd5fc3625009a75c8be89615a12455ec3d8e70f38ab433a9763338f",
-      "changed": null
+      "hash": "6caffdef070d36761e3d1f380ee9d7fc642699754c4ccc61b160d674fb8c044d",
+      "changed": "2026-12-02"
     },
     "common": {
       "hash": "e0298df9522eed74944875402005a7d3c8a7a2ec871ab73eee05ea5c32a32be0",
